@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Work Progress View</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      background-color: #f5f5f7;
+      color: #1f2933;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #c4c4cc;
+      background-color: #ffffff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    .btn:hover {
+      filter: brightness(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: none;
+    }
+
+    .table-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e5e7eb;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1100px;
+    }
+
+    thead {
+      background-color: #f3f4f6;
+    }
+
+    th,
+    td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    th {
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: #6b7280;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    .col-business-area {
+      width: 150px;
+      font-weight: 600;
+    }
+
+    .col-epic {
+      width: 200px;
+      font-weight: 500;
+    }
+
+    .col-feature {
+      width: 260px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill-green {
+      background-color: #e6f4ea;
+      color: #166534;
+      border-color: #bbdfc5;
+    }
+
+    .pill-amber {
+      background-color: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .pill-red {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .pill-grey {
+      background-color: #e5e7eb;
+      color: #374151;
+      border-color: #d1d5db;
+    }
+
+    .link {
+      font-size: 12px;
+      text-decoration: none;
+      color: #2563eb;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .link span {
+      font-weight: 500;
+    }
+
+    .subtext {
+      display: block;
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .plan-notice {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .plan-notice-loading {
+      background-color: #f3f4f6;
+      color: #374151;
+    }
+
+    .plan-notice-error {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <div class="title">Plan Progress View</div>
+      <div class="toolbar">
+        <button class="btn-primary btn">Change View…</button>
+        <button id="btn-refresh" class="btn">Refresh</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div id="plan-notice" class="plan-notice plan-notice-loading">Loading…</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-business-area">Business Area</th>
+              <th class="col-epic">Epic / Milestone</th>
+              <th class="col-feature">Feature / Story</th>
+              <th>UI Prototype</th>
+              <th>API Spec</th>
+              <th>UI Dev</th>
+              <th>UI Jiras</th>
+              <th>Service Dev</th>
+              <th>Service Jiras</th>
+            </tr>
+          </thead>
+          <tbody id="plan-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STATUS_MAP = {
+      DONE:        { cls: "pill-green", label: "Done" },
+      IN_PROGRESS: { cls: "pill-amber", label: "In Progress" },
+      IN_REVIEW:   { cls: "pill-amber", label: "In Review" },
+      NOT_STARTED: { cls: "pill-grey",  label: "Not Started" },
+      AT_RISK:     { cls: "pill-red",   label: "At Risk" }
+    };
+
+    function formatDueDate(iso) {
+      const parts = iso.split("-");
+      return parts[2] + "/" + parts[1] + "/" + parts[0];
+    }
+
+    function statusPill(status) {
+      const mapping = STATUS_MAP[status];
+      if (!mapping) {
+        console.warn("Unknown status:", status);
+      }
+      const m = mapping || { cls: "pill-grey", label: "Unknown" };
+      const span = document.createElement("span");
+      span.className = "pill " + m.cls;
+      span.textContent = m.label;
+      return span;
+    }
+
+    function renderJiraCount(prog) {
+      if (prog.done == null || prog.total == null) return null;
+      const doneSpan = document.createElement("span");
+      doneSpan.textContent = String(prog.done);
+      const separator = document.createTextNode(" / " + prog.total);
+      if (prog.linkUrl) {
+        const a = document.createElement("a");
+        a.className = "link";
+        a.href = prog.linkUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.appendChild(doneSpan);
+        a.appendChild(separator);
+        return a;
+      }
+      const frag = document.createDocumentFragment();
+      frag.appendChild(doneSpan);
+      frag.appendChild(separator);
+      return frag;
+    }
+
+    function renderPlan(data) {
+      if (!data || !Array.isArray(data.businessAreas) || !Array.isArray(data.dimensions)) {
+        throw new Error("Invalid plan data structure");
+      }
+
+      const dims = data.dimensions;
+      const frag = document.createDocumentFragment();
+
+      for (const area of data.businessAreas) {
+        const areaRowspan = area.epics.reduce(function (sum, epic) {
+          return sum + epic.items.length;
+        }, 0);
+        let isFirstAreaRow = true;
+
+        for (const epic of area.epics) {
+          const epicRowspan = epic.items.length;
+          let isFirstEpicRow = true;
+
+          for (const item of epic.items) {
+            const tr = document.createElement("tr");
+
+            if (isFirstAreaRow) {
+              const td = document.createElement("td");
+              td.className = "col-business-area";
+              td.rowSpan = areaRowspan;
+              td.textContent = area.name;
+              tr.appendChild(td);
+              isFirstAreaRow = false;
+            }
+
+            if (isFirstEpicRow) {
+              const td = document.createElement("td");
+              td.className = "col-epic";
+              td.rowSpan = epicRowspan;
+
+              td.appendChild(document.createTextNode(epic.name));
+
+              const dueSub = document.createElement("span");
+              dueSub.className = "subtext";
+              dueSub.textContent = "Due: " + formatDueDate(epic.dueDate);
+              td.appendChild(dueSub);
+
+              if (epic.requirementsUrl) {
+                const reqSub = document.createElement("span");
+                reqSub.className = "subtext";
+                const a = document.createElement("a");
+                a.href = epic.requirementsUrl;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.className = "link";
+                a.textContent = "Requirements";
+                reqSub.appendChild(a);
+                td.appendChild(reqSub);
+              }
+
+              tr.appendChild(td);
+              isFirstEpicRow = false;
+            }
+
+            const itemTd = document.createElement("td");
+            itemTd.className = "col-feature";
+            itemTd.textContent = item.name;
+            tr.appendChild(itemTd);
+
+            for (const dim of dims) {
+              const td = document.createElement("td");
+              const prog = item.progress && item.progress[dim.key];
+
+              if (dim.type === "STATUS") {
+                const status = (prog && prog.status) || "NOT_STARTED";
+                td.appendChild(statusPill(status));
+              } else if (dim.type === "JIRA_COUNT") {
+                if (prog) {
+                  const content = renderJiraCount(prog);
+                  if (content) td.appendChild(content);
+                }
+              }
+
+              tr.appendChild(td);
+            }
+
+            frag.appendChild(tr);
+          }
+        }
+      }
+
+      const tbody = document.getElementById("plan-tbody");
+      tbody.innerHTML = "";
+      tbody.appendChild(frag);
+    }
+
+    function setNotice(type, message) {
+      const el = document.getElementById("plan-notice");
+      el.className = "plan-notice plan-notice-" + type;
+      el.textContent = message;
+      el.style.display = message ? "" : "none";
+    }
+
+    async function loadPlan() {
+      const refreshBtn = document.getElementById("btn-refresh");
+      refreshBtn.disabled = true;
+      setNotice("loading", "Loading\u2026");
+
+      try {
+        const res = await fetch("/api/plan");
+        if (!res.ok) {
+          throw new Error("Server returned " + res.status);
+        }
+        const data = await res.json();
+        renderPlan(data);
+        setNotice("", "");
+      } catch (e) {
+        console.error("Failed to load plan data:", e);
+        setNotice("error", "Failed to load plan data. Click Refresh to try again.");
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("btn-refresh").addEventListener("click", loadPlan);
+      loadPlan();
+    });
+  </script>
+</body>
+</html>

@@ -175,6 +175,15 @@
       color: #6b7280;
       margin-top: 2px;
     }
+
+    .plan-error {
+      padding: 10px 12px;
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
@@ -182,13 +191,14 @@
     <div class="header">
       <div class="title">Plan Progress View</div>
       <div class="toolbar">
-        <!-- Placeholder: you’ll wire this up to your backend later -->
+        <!-- Placeholder: you'll wire this up to your backend later -->
         <button class="btn-primary btn">Change View…</button>
         <button class="btn">Refresh</button>
       </div>
     </div>
 
     <div class="table-card">
+      <div id="plan-error" class="plan-error" style="display:none">Unable to load plan data.</div>
       <div class="table-wrapper">
         <table>
           <thead>
@@ -204,301 +214,377 @@
               <th>Service Jiras</th>
             </tr>
           </thead>
-          <tbody>
-
-            <!-- Strategic Market Data: 2 epics x 2 stories (4 rows) -->
-            <tr>
-              <td rowspan="4" class="col-business-area">
-                Strategic Market Data
-              </td>
-
-              <td rowspan="2" class="col-epic">
-                Market Data Ingestion Pipeline
-                <span class="subtext">Due: 31/01/2026</span>
-                <span class="subtext">
-                  <a href="#" target="_blank" rel="noopener noreferrer" class="link">Requirements</a>
-                </span>
-              </td>
-
-              <td class="pill-amber">
-                Core feed onboarding
-              </td>
-              <td class="pill-amber"><span class="pill pill-green">Done</span></td>
-              <td class="pill-amber"><span class="pill pill-green">Done</span></td>
-              <td class="pill-amber"><span class="pill pill-amber">In Progress</span></td>
-              <td class="pill-amber">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>5</span> / 8
-                </a>
-              </td class="pill-amber">
-              <td class="pill-amber"><span class="pill pill-amber">In Progress</span></td>
-              <td class="pill-amber">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>2</span> / 6
-                </a>
-              </td>
-            </tr>
-
-            <tr class="pill-amber">
-              <td>
-                Validation &amp; quality checks
-              </td>
-              <td><span class="pill pill-amber">In Progress</span></td>
-              <td><span class="pill pill-amber">In Progress</span></td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 4
-                </a>
-              </td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 3
-                </a>
-              </td>
-            </tr>
-
-            <tr>
-              <td rowspan="2" class="col-epic">
-                Single Source Market Data Store
-                <span class="subtext">Due: 30/04/2026</span>
-                <span class="subtext">
-                  <a href="#" target="_blank" rel="noopener noreferrer" class="link">Requirements</a>
-                </span>
-              </td>
-
-              <td class="pill-grey">
-                Normalised pricing view
-              </td>
-              <td class="pill-grey"><span class="pill pill-grey">Not Started</span></td>
-              <td class="pill-grey"><span class="pill pill-grey">Not Started</span></td>
-              <td class="pill-grey"><span class="pill pill-grey">Not Started</span></td>
-              <td class="pill-grey">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 5
-                </a>
-              </td>
-              <td class="pill-grey"><span class="pill pill-grey">Not Started</span></td>
-              <td class="pill-grey">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 4
-                </a>
-              </td>
-            </tr>
-
-            <tr class="pill-grey">
-              <td>
-                Consumer integration APIs
-              </td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 3
-                </a>
-              </td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 3
-                </a>
-              </td>
-            </tr>
-
-            <!-- Example: Strategic VaR with 2 epics, each 3 stories (5 rows total) -->
-            <!-- Business Area cell spans 5 rows -->
-            <tr>
-              <td rowspan="5" class="col-business-area">
-                Strategic VaR
-              </td>
-
-              <!-- Epic 1 spans 3 rows -->
-              <td rowspan="3" class="col-epic">
-                VaR Scenario Explorer
-                <span class="subtext">Due: 13/12/2025</span>
-                <span class="subtext"><a href="#" target="_blank" rel="noopener noreferrer" class="link">Requirements</a></span>
-              </td>
-
-              <td class="pill-green">
-                <span>Scenario grid v1</span>
-              </td>
-              <td class="pill-green"><span class="pill pill-green">Done</span></td>
-              <td class="pill-green"><span class="pill pill-green">Done</span></td>
-              <td class="pill-green"><span class="pill pill-green">Done</span></td>
-              <td class="pill-green">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>7</span> / 7
-                </a>
-              </td>
-              <td class="pill-green"><span class="pill pill-green">Done</span></td>
-              <td class="pill-green">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>3</span> / 3
-                </a>
-              </td>
-            </tr>
-
-            <tr class="pill-amber">
-              <td>
-                Scenario filters &amp; presets
-              </td>
-              <td><span class="pill pill-green">Done</span></td>
-              <td><span class="pill pill-amber">In Review</span></td>
-              <td><span class="pill pill-amber">In Progress</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>2</span> / 5
-                </a>
-              </td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 2
-                </a>
-              </td>
-            </tr>
-
-            <tr class="pill-amber">
-              <td class="pill-amber">
-                Ad-hoc
-              </td>
-              <td><span class="pill pill-green">Done</span></td>
-              <td><span class="pill pill-amber">In Review</span></td>
-              <td><span class="pill pill-amber">In Progress</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>2</span> / 5
-                </a>
-              </td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 2
-                </a>
-              </td>
-            </tr>
-
-            <!-- Epic 2 spans 2 rows -->
-            <tr>
-              <td rowspan="2" class="col-epic">
-                Intraday VaR Refresh
-                <span class="subtext">Due: 13/03/2026</span>
-                <span class="subtext"><a href="#" target="_blank" rel="noopener noreferrer" class="link">Requirements</a></span>
-              </td>
-              <td class="pill-red">
-                Trigger panel
-              </td>
-              <td class="pill-red"><span class="pill pill-amber">In Progress</span></td>
-              <td class="pill-red"><span class="pill pill-grey">Not Started</span></td>
-              <td class="pill-red"><span class="pill pill-grey">Not Started</span></td>
-              <td class="pill-red">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 4
-                </a>
-              </td>
-              <td class="pill-red"><span class="pill pill-red">At Risk</span></td>
-              <td class="pill-red">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 6
-                </a>
-              </td>
-            </tr>
-
-            <tr class="pill-grey">
-              <td>
-                Status indicators
-              </td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 3
-                </a>
-              </td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 2
-                </a>
-              </td>
-            </tr>
-
-            <!-- Another Business Area example: Regulatory -->
-            <tr>
-              <td rowspan="3" class="col-business-area">
-                Regulatory
-              </td>
-              <td rowspan="3" class="col-epic">
-                FRTB Backtesting Dashboard
-                <span class="subtext">Due: 30/06/2026</span>
-                <span class="subtext"><a href="#" target="_blank" rel="noopener noreferrer" class="link">Requirements</a></span>
-              </td>
-              <td class="pill-amber">
-                Backtest summary view
-              </td>
-              <td class="pill-amber"><span class="pill pill-green">Done</span></td>
-              <td class="pill-amber"><span class="pill pill-green">Done</span></td>
-              <td class="pill-amber"><span class="pill pill-green">Done</span></td>
-              <td class="pill-amber">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>6</span> / 6
-                </a>
-              </td>
-              <td class="pill-amber"><span class="pill pill-amber">In Progress</span></td>
-              <td class="pill-amber">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>3</span> / 5
-                </a>
-              </td>
-            </tr>
-
-            <tr class="pill-amber">
-              <td>
-                Exceptions drill-down
-              </td>
-              <td><span class="pill pill-amber">In Progress</span></td>
-              <td><span class="pill pill-amber">In Progress</span></td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>1</span> / 5
-                </a>
-              </td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 4
-                </a>
-              </td>
-            </tr>
-
-            <tr class="pill-grey">
-              <td>
-                Data lineage view
-              </td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 3
-                </a>
-              </td>
-              <td><span class="pill pill-grey">Not Started</span></td>
-              <td>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="link">
-                  <span>0</span> / 2
-                </a>
-              </td>
-            </tr>
-
-          </tbody>
+          <tbody id="plan-tbody"></tbody>
         </table>
       </div>
     </div>
   </div>
+
+  <script>
+    window.PLAN_DATA = {
+      generatedAt: "2026-02-28T00:00:00Z",
+      dimensions: [
+        { key: "ui_prototype", type: "STATUS" },
+        { key: "api_spec",     type: "STATUS" },
+        { key: "ui_dev",       type: "STATUS" },
+        { key: "ui_jiras",     type: "JIRA_COUNT" },
+        { key: "service_dev",  type: "STATUS" },
+        { key: "service_jiras", type: "JIRA_COUNT" }
+      ],
+      businessAreas: [
+        {
+          id: "smd",
+          name: "Strategic Market Data",
+          epics: [
+            {
+              id: "mdip",
+              name: "Market Data Ingestion Pipeline",
+              dueDate: "2026-01-31",
+              requirementsUrl: "#",
+              items: [
+                {
+                  id: "cfo",
+                  name: "Core feed onboarding",
+                  progress: {
+                    ui_prototype:  { status: "DONE" },
+                    api_spec:      { status: "DONE" },
+                    ui_dev:        { status: "IN_PROGRESS" },
+                    ui_jiras:      { done: 5, total: 8, linkUrl: "#" },
+                    service_dev:   { status: "IN_PROGRESS" },
+                    service_jiras: { done: 2, total: 6, linkUrl: "#" }
+                  }
+                },
+                {
+                  id: "vqc",
+                  name: "Validation & quality checks",
+                  progress: {
+                    ui_prototype:  { status: "IN_PROGRESS" },
+                    api_spec:      { status: "IN_PROGRESS" },
+                    ui_dev:        { status: "NOT_STARTED" },
+                    ui_jiras:      { done: 0, total: 4, linkUrl: "#" },
+                    service_dev:   { status: "NOT_STARTED" },
+                    service_jiras: { done: 0, total: 3, linkUrl: "#" }
+                  }
+                }
+              ]
+            },
+            {
+              id: "ssmds",
+              name: "Single Source Market Data Store",
+              dueDate: "2026-04-30",
+              requirementsUrl: "#",
+              items: [
+                {
+                  id: "npv",
+                  name: "Normalised pricing view",
+                  progress: {
+                    ui_prototype:  { status: "NOT_STARTED" },
+                    api_spec:      { status: "NOT_STARTED" },
+                    ui_dev:        { status: "NOT_STARTED" },
+                    ui_jiras:      { done: 0, total: 5, linkUrl: "#" },
+                    service_dev:   { status: "NOT_STARTED" },
+                    service_jiras: { done: 0, total: 4, linkUrl: "#" }
+                  }
+                },
+                {
+                  id: "cia",
+                  name: "Consumer integration APIs",
+                  progress: {
+                    ui_prototype:  { status: "NOT_STARTED" },
+                    api_spec:      { status: "NOT_STARTED" },
+                    ui_dev:        { status: "NOT_STARTED" },
+                    ui_jiras:      { done: 0, total: 3, linkUrl: "#" },
+                    service_dev:   { status: "NOT_STARTED" },
+                    service_jiras: { done: 0, total: 3, linkUrl: "#" }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "svar",
+          name: "Strategic VaR",
+          epics: [
+            {
+              id: "vse",
+              name: "VaR Scenario Explorer",
+              dueDate: "2025-12-13",
+              requirementsUrl: "#",
+              items: [
+                {
+                  id: "sgv1",
+                  name: "Scenario grid v1",
+                  progress: {
+                    ui_prototype:  { status: "DONE" },
+                    api_spec:      { status: "DONE" },
+                    ui_dev:        { status: "DONE" },
+                    ui_jiras:      { done: 7, total: 7, linkUrl: "#" },
+                    service_dev:   { status: "DONE" },
+                    service_jiras: { done: 3, total: 3, linkUrl: "#" }
+                  }
+                },
+                {
+                  id: "sfp",
+                  name: "Scenario filters & presets",
+                  progress: {
+                    ui_prototype:  { status: "DONE" },
+                    api_spec:      { status: "IN_REVIEW" },
+                    ui_dev:        { status: "IN_PROGRESS" },
+                    ui_jiras:      { done: 2, total: 5, linkUrl: "#" },
+                    service_dev:   { status: "NOT_STARTED" },
+                    service_jiras: { done: 0, total: 2, linkUrl: "#" }
+                  }
+                },
+                {
+                  id: "adhoc",
+                  name: "Ad-hoc",
+                  progress: {
+                    ui_prototype:  { status: "DONE" },
+                    api_spec:      { status: "IN_REVIEW" },
+                    ui_dev:        { status: "IN_PROGRESS" },
+                    ui_jiras:      { done: 2, total: 5, linkUrl: "#" },
+                    service_dev:   { status: "NOT_STARTED" },
+                    service_jiras: { done: 0, total: 2, linkUrl: "#" }
+                  }
+                }
+              ]
+            },
+            {
+              id: "ivr",
+              name: "Intraday VaR Refresh",
+              dueDate: "2026-03-13",
+              requirementsUrl: "#",
+              items: [
+                {
+                  id: "tp",
+                  name: "Trigger panel",
+                  progress: {
+                    ui_prototype:  { status: "IN_PROGRESS" },
+                    api_spec:      { status: "NOT_STARTED" },
+                    ui_dev:        { status: "NOT_STARTED" },
+                    ui_jiras:      { done: 0, total: 4, linkUrl: "#" },
+                    service_dev:   { status: "AT_RISK" },
+                    service_jiras: { done: 0, total: 6, linkUrl: "#" }
+                  }
+                },
+                {
+                  id: "si",
+                  name: "Status indicators",
+                  progress: {
+                    ui_prototype:  { status: "NOT_STARTED" },
+                    api_spec:      { status: "NOT_STARTED" },
+                    ui_dev:        { status: "NOT_STARTED" },
+                    ui_jiras:      { done: 0, total: 3, linkUrl: "#" },
+                    service_dev:   { status: "NOT_STARTED" },
+                    service_jiras: { done: 0, total: 2, linkUrl: "#" }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "reg",
+          name: "Regulatory",
+          epics: [
+            {
+              id: "frtb",
+              name: "FRTB Backtesting Dashboard",
+              dueDate: "2026-06-30",
+              requirementsUrl: "#",
+              items: [
+                {
+                  id: "bsv",
+                  name: "Backtest summary view",
+                  progress: {
+                    ui_prototype:  { status: "DONE" },
+                    api_spec:      { status: "DONE" },
+                    ui_dev:        { status: "DONE" },
+                    ui_jiras:      { done: 6, total: 6, linkUrl: "#" },
+                    service_dev:   { status: "IN_PROGRESS" },
+                    service_jiras: { done: 3, total: 5, linkUrl: "#" }
+                  }
+                },
+                {
+                  id: "edd",
+                  name: "Exceptions drill-down",
+                  progress: {
+                    ui_prototype:  { status: "IN_PROGRESS" },
+                    api_spec:      { status: "IN_PROGRESS" },
+                    ui_dev:        { status: "NOT_STARTED" },
+                    ui_jiras:      { done: 1, total: 5, linkUrl: "#" },
+                    service_dev:   { status: "NOT_STARTED" },
+                    service_jiras: { done: 0, total: 4, linkUrl: "#" }
+                  }
+                },
+                {
+                  id: "dlv",
+                  name: "Data lineage view",
+                  progress: {
+                    ui_prototype:  { status: "NOT_STARTED" },
+                    api_spec:      { status: "NOT_STARTED" },
+                    ui_dev:        { status: "NOT_STARTED" },
+                    ui_jiras:      { done: 0, total: 3, linkUrl: "#" },
+                    service_dev:   { status: "NOT_STARTED" },
+                    service_jiras: { done: 0, total: 2, linkUrl: "#" }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    const STATUS_MAP = {
+      DONE:        { cls: "pill-green", label: "Done" },
+      IN_PROGRESS: { cls: "pill-amber", label: "In Progress" },
+      IN_REVIEW:   { cls: "pill-amber", label: "In Review" },
+      NOT_STARTED: { cls: "pill-grey",  label: "Not Started" },
+      AT_RISK:     { cls: "pill-red",   label: "At Risk" }
+    };
+
+    function formatDueDate(iso) {
+      const parts = iso.split("-");
+      return parts[2] + "/" + parts[1] + "/" + parts[0];
+    }
+
+    function statusPill(status) {
+      const mapping = STATUS_MAP[status];
+      if (!mapping) {
+        console.warn("Unknown status:", status);
+      }
+      const m = mapping || { cls: "pill-grey", label: "Unknown" };
+      const span = document.createElement("span");
+      span.className = "pill " + m.cls;
+      span.textContent = m.label;
+      return span;
+    }
+
+    function renderJiraCount(prog) {
+      if (prog.done == null || prog.total == null) return null;
+      const doneSpan = document.createElement("span");
+      doneSpan.textContent = String(prog.done);
+      const separator = document.createTextNode(" / " + prog.total);
+      if (prog.linkUrl) {
+        const a = document.createElement("a");
+        a.className = "link";
+        a.href = prog.linkUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.appendChild(doneSpan);
+        a.appendChild(separator);
+        return a;
+      }
+      const frag = document.createDocumentFragment();
+      frag.appendChild(doneSpan);
+      frag.appendChild(separator);
+      return frag;
+    }
+
+    function renderPlan(data) {
+      if (!data || !Array.isArray(data.businessAreas) || !Array.isArray(data.dimensions)) {
+        throw new Error("Invalid PLAN_DATA structure");
+      }
+
+      const dims = data.dimensions;
+      const frag = document.createDocumentFragment();
+
+      for (const area of data.businessAreas) {
+        const areaRowspan = area.epics.reduce(function (sum, epic) {
+          return sum + epic.items.length;
+        }, 0);
+        let isFirstAreaRow = true;
+
+        for (const epic of area.epics) {
+          const epicRowspan = epic.items.length;
+          let isFirstEpicRow = true;
+
+          for (const item of epic.items) {
+            const tr = document.createElement("tr");
+
+            // Business Area cell — only on the first row of the whole area
+            if (isFirstAreaRow) {
+              const td = document.createElement("td");
+              td.className = "col-business-area";
+              td.rowSpan = areaRowspan;
+              td.textContent = area.name;
+              tr.appendChild(td);
+              isFirstAreaRow = false;
+            }
+
+            // Epic cell — only on the first row of each epic
+            if (isFirstEpicRow) {
+              const td = document.createElement("td");
+              td.className = "col-epic";
+              td.rowSpan = epicRowspan;
+
+              td.appendChild(document.createTextNode(epic.name));
+
+              const dueSub = document.createElement("span");
+              dueSub.className = "subtext";
+              dueSub.textContent = "Due: " + formatDueDate(epic.dueDate);
+              td.appendChild(dueSub);
+
+              if (epic.requirementsUrl) {
+                const reqSub = document.createElement("span");
+                reqSub.className = "subtext";
+                const a = document.createElement("a");
+                a.href = epic.requirementsUrl;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.className = "link";
+                a.textContent = "Requirements";
+                reqSub.appendChild(a);
+                td.appendChild(reqSub);
+              }
+
+              tr.appendChild(td);
+              isFirstEpicRow = false;
+            }
+
+            // Work item cell
+            const itemTd = document.createElement("td");
+            itemTd.className = "col-feature";
+            itemTd.textContent = item.name;
+            tr.appendChild(itemTd);
+
+            // Dimension cells
+            for (const dim of dims) {
+              const td = document.createElement("td");
+              const prog = item.progress && item.progress[dim.key];
+
+              if (dim.type === "STATUS") {
+                const status = (prog && prog.status) || "NOT_STARTED";
+                td.appendChild(statusPill(status));
+              } else if (dim.type === "JIRA_COUNT") {
+                if (prog) {
+                  const content = renderJiraCount(prog);
+                  if (content) td.appendChild(content);
+                }
+              }
+
+              tr.appendChild(td);
+            }
+
+            frag.appendChild(tr);
+          }
+        }
+      }
+
+      document.getElementById("plan-tbody").appendChild(frag);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const errorEl = document.getElementById("plan-error");
+      try {
+        renderPlan(window.PLAN_DATA);
+      } catch (e) {
+        console.error("Unable to render plan data:", e);
+        errorEl.style.display = "";
+      }
+    });
+  </script>
 </body>
 </html>

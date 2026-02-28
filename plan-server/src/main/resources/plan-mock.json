@@ -1,0 +1,215 @@
+{
+  "generatedAt": "2026-02-28T00:00:00Z",
+  "dimensions": [
+    { "key": "ui_prototype",   "type": "STATUS" },
+    { "key": "api_spec",       "type": "STATUS" },
+    { "key": "ui_dev",         "type": "STATUS" },
+    { "key": "ui_jiras",       "type": "JIRA_COUNT" },
+    { "key": "service_dev",    "type": "STATUS" },
+    { "key": "service_jiras",  "type": "JIRA_COUNT" }
+  ],
+  "businessAreas": [
+    {
+      "id": "smd",
+      "name": "Strategic Market Data",
+      "epics": [
+        {
+          "id": "mdip",
+          "name": "Market Data Ingestion Pipeline",
+          "dueDate": "2026-01-31",
+          "requirementsUrl": "#",
+          "items": [
+            {
+              "id": "cfo",
+              "name": "Core feed onboarding",
+              "progress": {
+                "ui_prototype":  { "status": "DONE" },
+                "api_spec":      { "status": "DONE" },
+                "ui_dev":        { "status": "IN_PROGRESS" },
+                "ui_jiras":      { "done": 5, "total": 8, "linkUrl": "#" },
+                "service_dev":   { "status": "IN_PROGRESS" },
+                "service_jiras": { "done": 2, "total": 6, "linkUrl": "#" }
+              }
+            },
+            {
+              "id": "vqc",
+              "name": "Validation & quality checks",
+              "progress": {
+                "ui_prototype":  { "status": "IN_PROGRESS" },
+                "api_spec":      { "status": "IN_PROGRESS" },
+                "ui_dev":        { "status": "NOT_STARTED" },
+                "ui_jiras":      { "done": 0, "total": 4, "linkUrl": "#" },
+                "service_dev":   { "status": "NOT_STARTED" },
+                "service_jiras": { "done": 0, "total": 3, "linkUrl": "#" }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ssmds",
+          "name": "Single Source Market Data Store",
+          "dueDate": "2026-04-30",
+          "requirementsUrl": "#",
+          "items": [
+            {
+              "id": "npv",
+              "name": "Normalised pricing view",
+              "progress": {
+                "ui_prototype":  { "status": "NOT_STARTED" },
+                "api_spec":      { "status": "NOT_STARTED" },
+                "ui_dev":        { "status": "NOT_STARTED" },
+                "ui_jiras":      { "done": 0, "total": 5, "linkUrl": "#" },
+                "service_dev":   { "status": "NOT_STARTED" },
+                "service_jiras": { "done": 0, "total": 4, "linkUrl": "#" }
+              }
+            },
+            {
+              "id": "cia",
+              "name": "Consumer integration APIs",
+              "progress": {
+                "ui_prototype":  { "status": "NOT_STARTED" },
+                "api_spec":      { "status": "NOT_STARTED" },
+                "ui_dev":        { "status": "NOT_STARTED" },
+                "ui_jiras":      { "done": 0, "total": 3, "linkUrl": "#" },
+                "service_dev":   { "status": "NOT_STARTED" },
+                "service_jiras": { "done": 0, "total": 3, "linkUrl": "#" }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "svar",
+      "name": "Strategic VaR",
+      "epics": [
+        {
+          "id": "vse",
+          "name": "VaR Scenario Explorer",
+          "dueDate": "2025-12-13",
+          "requirementsUrl": "#",
+          "items": [
+            {
+              "id": "sgv1",
+              "name": "Scenario grid v1",
+              "progress": {
+                "ui_prototype":  { "status": "DONE" },
+                "api_spec":      { "status": "DONE" },
+                "ui_dev":        { "status": "DONE" },
+                "ui_jiras":      { "done": 7, "total": 7, "linkUrl": "#" },
+                "service_dev":   { "status": "DONE" },
+                "service_jiras": { "done": 3, "total": 3, "linkUrl": "#" }
+              }
+            },
+            {
+              "id": "sfp",
+              "name": "Scenario filters & presets",
+              "progress": {
+                "ui_prototype":  { "status": "DONE" },
+                "api_spec":      { "status": "IN_REVIEW" },
+                "ui_dev":        { "status": "IN_PROGRESS" },
+                "ui_jiras":      { "done": 2, "total": 5, "linkUrl": "#" },
+                "service_dev":   { "status": "NOT_STARTED" },
+                "service_jiras": { "done": 0, "total": 2, "linkUrl": "#" }
+              }
+            },
+            {
+              "id": "adhoc",
+              "name": "Ad-hoc",
+              "progress": {
+                "ui_prototype":  { "status": "DONE" },
+                "api_spec":      { "status": "IN_REVIEW" },
+                "ui_dev":        { "status": "IN_PROGRESS" },
+                "ui_jiras":      { "done": 2, "total": 5, "linkUrl": "#" },
+                "service_dev":   { "status": "NOT_STARTED" },
+                "service_jiras": { "done": 0, "total": 2, "linkUrl": "#" }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ivr",
+          "name": "Intraday VaR Refresh",
+          "dueDate": "2026-03-13",
+          "requirementsUrl": "#",
+          "items": [
+            {
+              "id": "tp",
+              "name": "Trigger panel",
+              "progress": {
+                "ui_prototype":  { "status": "IN_PROGRESS" },
+                "api_spec":      { "status": "NOT_STARTED" },
+                "ui_dev":        { "status": "NOT_STARTED" },
+                "ui_jiras":      { "done": 0, "total": 4, "linkUrl": "#" },
+                "service_dev":   { "status": "AT_RISK" },
+                "service_jiras": { "done": 0, "total": 6, "linkUrl": "#" }
+              }
+            },
+            {
+              "id": "si",
+              "name": "Status indicators",
+              "progress": {
+                "ui_prototype":  { "status": "NOT_STARTED" },
+                "api_spec":      { "status": "NOT_STARTED" },
+                "ui_dev":        { "status": "NOT_STARTED" },
+                "ui_jiras":      { "done": 0, "total": 3, "linkUrl": "#" },
+                "service_dev":   { "status": "NOT_STARTED" },
+                "service_jiras": { "done": 0, "total": 2, "linkUrl": "#" }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reg",
+      "name": "Regulatory",
+      "epics": [
+        {
+          "id": "frtb",
+          "name": "FRTB Backtesting Dashboard",
+          "dueDate": "2026-06-30",
+          "requirementsUrl": "#",
+          "items": [
+            {
+              "id": "bsv",
+              "name": "Backtest summary view",
+              "progress": {
+                "ui_prototype":  { "status": "DONE" },
+                "api_spec":      { "status": "DONE" },
+                "ui_dev":        { "status": "DONE" },
+                "ui_jiras":      { "done": 6, "total": 6, "linkUrl": "#" },
+                "service_dev":   { "status": "IN_PROGRESS" },
+                "service_jiras": { "done": 3, "total": 5, "linkUrl": "#" }
+              }
+            },
+            {
+              "id": "edd",
+              "name": "Exceptions drill-down",
+              "progress": {
+                "ui_prototype":  { "status": "IN_PROGRESS" },
+                "api_spec":      { "status": "IN_PROGRESS" },
+                "ui_dev":        { "status": "NOT_STARTED" },
+                "ui_jiras":      { "done": 1, "total": 5, "linkUrl": "#" },
+                "service_dev":   { "status": "NOT_STARTED" },
+                "service_jiras": { "done": 0, "total": 4, "linkUrl": "#" }
+              }
+            },
+            {
+              "id": "dlv",
+              "name": "Data lineage view",
+              "progress": {
+                "ui_prototype":  { "status": "NOT_STARTED" },
+                "api_spec":      { "status": "NOT_STARTED" },
+                "ui_dev":        { "status": "NOT_STARTED" },
+                "ui_jiras":      { "done": 0, "total": 3, "linkUrl": "#" },
+                "service_dev":   { "status": "NOT_STARTED" },
+                "service_jiras": { "done": 0, "total": 2, "linkUrl": "#" }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
